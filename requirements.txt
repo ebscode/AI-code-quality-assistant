@@ -1,0 +1,9 @@
+torch>=1.12.0
+transformers>=4.30.0
+sentencepiece>=0.1.97
+filelock>=3.12.0
+datasets>=2.0.0
+tokenizers>=0.13.0
+
+# Optional (only if using accelerated training/inference)
+accelerate>=0.18.0
