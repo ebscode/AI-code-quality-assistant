@@ -27,10 +27,7 @@ class SimpleFSM:
         code: str = self.ctx.get("code", "")
         issues = detect_fn(code) if detect_fn else {}
         self.ctx["issues"] = issues
-        if not any(issues.values()):
-            self.state = "Done"
-        else:
-            self.state = "SearchPatch"
+        self.state = "SearchPatch" if any(issues.values()) else "Done"
 
     def _state_search(self):
         gen_fn: Callable[[str, Dict[str, Any]], List[Dict]] = self.ctx.get("generate_fn")
@@ -38,19 +35,13 @@ class SimpleFSM:
         issues: Dict[str, Any] = self.ctx.get("issues", {})
         candidates = gen_fn(code, issues) if gen_fn else []
         self.ctx["candidates"] = candidates
-        if candidates:
-            self.state = "ApplyPatch"
-        else:
-            self.state = "Fail"
+        self.state = "ApplyPatch" if candidates else "Fail"
 
     def _state_apply(self):
         apply_fn: Callable[[str, Dict], str] = self.ctx.get("apply_fn")
         code: str = self.ctx.get("code", "")
         candidates: List[Dict] = self.ctx.get("candidates", [])
-        applied = []
-        for cand in candidates:
-            patched = apply_fn(code, cand) if apply_fn else code
-            applied.append(patched)
+        applied = [apply_fn(code, cand) if apply_fn else code for cand in candidates]
         self.ctx["applied"] = applied
         self.state = "ValidatePatch"
 
@@ -62,7 +53,18 @@ class SimpleFSM:
             res = validate_fn(patched) if validate_fn else {"success": False}
             results.append(res)
             if res.get("success"):
-                self.ctx["best_patch"] = patched
+                # Try to find origin from candidates
+                best_origin = "validated"
+                candidates = self.ctx.get("candidates", [])
+                for cand in candidates:
+                    cand_code = cand.get("patched_code") if isinstance(cand, dict) else None
+                    if cand_code == patched:
+                        best_origin = cand.get("patched_code_origin", "heuristic")
+                        break
+                self.ctx["best_patch"] = {
+                    "patched_code": patched,
+                    "patched_code_origin": best_origin
+                }
                 self.ctx["validation"] = res
                 self.state = "Done"
                 return

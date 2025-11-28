@@ -1,0 +1,36 @@
+{
+  "name": "code-quality-assistant",
+  "displayName": "Code Quality Assistant",
+  "description": "Run the CodeT5-powered FSM to detect, patch, and validate issues in the current file.",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:codeQualityAssistant.runAgent",
+    "onCommand:codeQualityAssistant.applyBestPatch"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeQualityAssistant.runAgent",
+        "title": "Code Quality Assistant: Run Agent on Current File"
+      },
+      {
+        "command": "codeQualityAssistant.applyBestPatch",
+        "title": "Code Quality Assistant: Apply Best Patch"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./",
+    "watch": "tsc -p ./ -w",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.6.3",
+    "vsce": "^3.0.0"
+  }
+}

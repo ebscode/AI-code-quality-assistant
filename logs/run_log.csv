@@ -9,3 +9,10 @@ timestamp,input_file,issues,patch_origin,validation_success,notes
 2025-11-13T18:47:58,sample.py,"{'unused_variables': [], 'bad_indentation': [], 'todo_comments': []}",none,False,
 2025-11-13T18:55:28,sample.py,"{'unused_variables': [], 'bad_indentation': [], 'todo_comments': []}",none,False,
 2025-11-13T18:55:47,sample.py,"{'unused_variables': [], 'bad_indentation': [], 'todo_comments': []}",none,False,
+2025-11-15T02:14:24,sample.py,"{'unused_variables': ['unused', 'temp'], 'bad_indentation': ['line 5', 'line 6', 'line 7'], 'todo_comments': ['line 2']}",heuristic,# problem_sample.py: contains several simple issues for the detector # TODO: ref,True
+2025-11-15T02:14:41,sample.py,"{'unused_variables': ['unused', 'temp'], 'bad_indentation': ['line 5', 'line 6', 'line 7'], 'todo_comments': ['line 2']}",heuristic,# problem_sample.py: contains several simple issues for the detector # TODO: ref,True
+2025-11-15T02:14:47,sample.py,"{'unused_variables': ['unused', 'temp'], 'bad_indentation': ['line 5', 'line 6', 'line 7'], 'todo_comments': ['line 2']}",heuristic,# problem_sample.py: contains several simple issues for the detector # TODO: ref,True
+2025-11-15T02:39:59,sample.py,"{'unused_variables': ['unused', 'temp'], 'bad_indentation': ['line 5', 'line 6', 'line 7'], 'todo_comments': ['line 2']}",none,None,False
+2025-11-15T02:53:09,sample.py,"{'unused_variables': ['unused', 'temp'], 'bad_indentation': ['line 5', 'line 6', 'line 7'], 'todo_comments': ['line 2']}",none,None,False
+2025-11-15T02:56:01,sample.py,"{'unused_variables': ['unused', 'temp'], 'bad_indentation': ['line 5', 'line 6', 'line 7'], 'todo_comments': ['line 2']}",none,None,False
+2025-11-26T00:21:42,sample.py,"{'unused_variables': ['unused', 'temp'], 'bad_indentation': ['line 5', 'line 6', 'line 7'], 'todo_comments': ['line 2']}",none,None,False
