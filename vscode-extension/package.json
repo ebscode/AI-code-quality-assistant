@@ -1,0 +1,36 @@
+{
+  "name": "code-quality-assistant",
+  "displayName": "Code Quality Assistant",
+  "description": "An AI-powered extension to detect bugs and suggest patches using FSM and CodeT5.",
+  "version": "0.0.1",
+  "publisher": "RWG-6",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:codeQualityAssistant.runAgent",
+    "onCommand:codeQualityAssistant.applyPatch"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeQualityAssistant.runAgent",
+        "title": "Code Quality Assistant: Run Agent on Current File"
+      },
+      {
+        "command": "codeQualityAssistant.applyPatch",
+        "title": "Code Quality Assistant: Apply Best Patch"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p ./"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0"
+  }
+}
